@@ -1,0 +1,9 @@
+[
+  {"name": "sleep",    "label": "자는 중",      "start": 0,  "end": 7,  "asleep": true},
+  {"name": "morning",  "label": "아침 준비 중", "start": 7,  "end": 9,  "base_delay": 20},
+  {"name": "training", "label": "오전 훈련 중", "start": 9,  "end": 12, "base_delay": 90},
+  {"name": "lunch",    "label": "점심시간",     "start": 12, "end": 14, "base_delay": 12},
+  {"name": "training", "label": "오후 훈련 중", "start": 14, "end": 18, "base_delay": 90},
+  {"name": "free",     "label": "쉬는 중",      "start": 18, "end": 22, "base_delay": 6},
+  {"name": "night",    "label": "게임 중",      "start": 22, "end": 24, "base_delay": 4}
+]

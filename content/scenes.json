@@ -1,0 +1,1381 @@
+[
+ {
+  "id": "first_meet",
+  "opener": true,
+  "weight": 100,
+  "when": {
+   "no_flag": [
+    "met"
+   ]
+  },
+  "user": [
+   "안녕 세이! 오늘부터 담당 매니저야"
+  ],
+  "sei": [
+   [
+    "아. 매니저"
+   ],
+   [
+    "코치가 말한 게 너구나"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "응 잘 부탁해. 필요한 거 있으면 말해",
+    "affection": 5,
+    "next": "first_polite",
+    "flag": "met"
+   },
+   {
+    "text": "답장 좀 빨리 해줄래?",
+    "affection": -5,
+    "mood": -1,
+    "next": "first_cold",
+    "flag": "met"
+   },
+   {
+    "text": "혹시 게임 중이었어?",
+    "affection": 10,
+    "next": "first_game",
+    "flag": "met",
+    "remember": {
+     "key": "fav_game",
+     "value": "랭겜",
+     "memo": "게임할 땐 대답이 짧아짐. 랭겜 좋아함"
+    }
+   }
+  ]
+ },
+ {
+  "id": "first_polite",
+  "sei": [
+   [
+    "음."
+   ],
+   [
+    "귀찮은 거 시키지만 마"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "훈련 일정은 내가 정리해서 줄게",
+    "affection": 8,
+    "reply": [
+     [
+      "...그건 좋네"
+     ]
+    ],
+    "remember": {
+     "key": "promise_errands",
+     "value": "일정 정리",
+     "memo": "귀찮은 일정 정리는 매니저가 해주기로 함"
+    }
+   },
+   {
+    "text": "그건 약속 못 하는데",
+    "reply": [
+     [
+      "..."
+     ],
+     [
+      "그럼 조금만"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "first_cold",
+  "sei": [
+   [
+    "알았어"
+   ],
+   [
+    "근데 나 원래 느림"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "아 미안 재촉한 거 아니야",
+    "affection": 5,
+    "reply": [
+     [
+      "ㅇㅋ"
+     ]
+    ]
+   },
+   {
+    "text": "ㅇㅋ 알았어",
+    "reply": [
+     [
+      "음."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "first_game",
+  "sei": [
+   [
+    "어. 랭겜 중"
+   ],
+   [
+    "지금 지면 니 탓"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "헐 미안. 꼭 이겨!",
+    "affection": 8,
+    "next": "first_game_win"
+   },
+   {
+    "text": "훈련 끝나자마자 게임해?",
+    "reply": [
+     [
+      "이게 쉬는 거임"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "first_game_win",
+  "sei": [
+   [
+    "이김"
+   ],
+   [
+    "니 덕은 아님",
+    "운 좋은 듯 너"
+   ]
+  ]
+ },
+ {
+  "id": "practice_talk",
+  "opener": true,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "slot": [
+    "free",
+    "night"
+   ]
+  },
+  "user": [
+   "오늘 연습 어땠어?",
+   "훈련 끝났어?"
+  ],
+  "sei": [
+   [
+    "어. 끝남"
+   ],
+   [
+    "슛만 3시간 함. 다리 없음"
+   ],
+   [
+    "칭찬해도 됨"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "3시간? 진짜 고생했다",
+    "affection": 12,
+    "mood": 1,
+    "next": "brag_good",
+    "flag": "praised"
+   },
+   {
+    "text": "3시간이면 짧은 거 아냐?",
+    "affection": -8,
+    "mood": -1,
+    "next": "brag_bad"
+   },
+   {
+    "text": "칭찬 받고 싶었구나",
+    "affection": 4,
+    "next": "brag_tease"
+   }
+  ]
+ },
+ {
+  "id": "brag_good",
+  "sei": [
+   [
+    "음. 나쁘지 않네"
+   ],
+   {
+    "if": {
+     "affection_min": 30
+    },
+    "lines": [
+     "너한테 들으니까 좀 좋음"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "brag_bad",
+  "sei": [
+   [
+    "..."
+   ],
+   [
+    "그럼 너가 뛰어보던가"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "ㅋㅋ 농담이야. 고생했어",
+    "affection": 6,
+    "mood": 1,
+    "reply": [
+     [
+      "...농담 재미없음"
+     ]
+    ]
+   },
+   {
+    "text": "아니 진심인데",
+    "affection": -5,
+    "mood": -1,
+    "reply": [
+     [
+      "ㅇㅋ"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "brag_tease",
+  "sei": [
+   [
+    "어. 받고 싶었음"
+   ],
+   [
+    "빨리"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "잘했다 잘했어 우리 세이",
+    "affection": 8,
+    "reply": [
+     [
+      "우리 세이는 뭐임"
+     ],
+     [
+      "...근데 나쁘지 않음"
+     ]
+    ],
+    "flag": "praised"
+   },
+   {
+    "text": "싫은데?",
+    "affection": -2,
+    "reply": [
+     [
+      "치사함"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coach_talk",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 24,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "slot": [
+    "training"
+   ],
+   "affection_min": 10
+  },
+  "user": [
+   "쉬는 시간이야?",
+   "훈련 힘들지?"
+  ],
+  "sei": [
+   [
+    "어. 물 마시는 중"
+   ],
+   [
+    "코치가 또 뛰래"
+   ],
+   [
+    "나 공격수인데"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "그래도 체력 중요하잖아",
+    "reply": [
+     [
+      "너 코치 편임?"
+     ]
+    ]
+   },
+   {
+    "text": "코치님 너무하네",
+    "affection": 4,
+    "reply": [
+     [
+      "그치"
+     ],
+     [
+      "너 말 좀 통함"
+     ]
+    ]
+   },
+   {
+    "text": "끝나고 몰래 간식 줄게",
+    "affection": 6,
+    "reply": [
+     [
+      "...진짜임?"
+     ],
+     [
+      "기억함"
+     ]
+    ],
+    "remember": {
+     "key": "promise_snack",
+     "value": "간식",
+     "memo": "훈련 끝나고 몰래 간식 주기로 약속함"
+    }
+   }
+  ]
+ },
+ {
+  "id": "drink",
+  "opener": true,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "no_memory": [
+    "fav_drink"
+   ],
+   "not_slot": [
+    "sleep",
+    "training"
+   ]
+  },
+  "user": [
+   "목마르다",
+   "편의점 가고 싶다"
+  ],
+  "sei": [
+   [
+    "나 지금 편의점"
+   ],
+   [
+    "너 뭐 마심. 사다 줌"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "딸기우유!",
+    "affection": 5,
+    "next": "drink_ok",
+    "remember": {
+     "key": "fav_drink",
+     "value": "딸기우유",
+     "memo": "좋아하는 음료: 딸기우유"
+    }
+   },
+   {
+    "text": "아이스 아메리카노",
+    "affection": 4,
+    "next": "drink_ok",
+    "remember": {
+     "key": "fav_drink",
+     "value": "아이스 아메리카노",
+     "memo": "좋아하는 음료: 아아"
+    }
+   },
+   {
+    "text": "괜찮아 마음만 받을게",
+    "affection": -1,
+    "next": "drink_no"
+   }
+  ]
+ },
+ {
+  "id": "drink_ok",
+  "sei": [
+   [
+    "ㅇㅋ"
+   ],
+   [
+    "{fav_drink}. 기억함"
+   ]
+  ]
+ },
+ {
+  "id": "drink_no",
+  "sei": [
+   [
+    "그래"
+   ],
+   [
+    "그럼 내 것만 삼"
+   ]
+  ]
+ },
+ {
+  "id": "lunch",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 20,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "slot": [
+    "lunch"
+   ]
+  },
+  "user": [
+   "점심 먹었어?",
+   "밥은?"
+  ],
+  "sei": [
+   [
+    "아직"
+   ],
+   [
+    "귀찮다. 그냥 안 먹을까"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "안 돼. 오후 훈련 있잖아",
+    "affection": 5,
+    "reply": [
+     [
+      "...잔소리"
+     ],
+     [
+      "먹을게"
+     ]
+    ]
+   },
+   {
+    "text": "같이 먹을래?",
+    "affection": 8,
+    "next": "lunch_together"
+   },
+   {
+    "text": "그래 굶어",
+    "affection": -6,
+    "mood": -1,
+    "reply": [
+     [
+      "...진짜 안 먹음"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lunch_together",
+  "sei": [
+   [
+    "...어"
+   ],
+   [
+    "식당 앞. 5분"
+   ],
+   {
+    "if": {
+     "affection_min": 30
+    },
+    "lines": [
+     "늦으면 니 거 먹음"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "game_night",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 20,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "memory": [
+    "fav_game"
+   ],
+   "slot": [
+    "free",
+    "night"
+   ]
+  },
+  "user": [
+   "또 게임 중이지?",
+   "지금 랭겜 해?"
+  ],
+  "sei": [
+   [
+    "어. 랭겜"
+   ],
+   [
+    "한 판 같이 할 사람 구함"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "나 할래!",
+    "affection": 8,
+    "next": "game_night_play"
+   },
+   {
+    "text": "내일 훈련 있잖아. 자",
+    "affection": 4,
+    "next": "game_night_sleep"
+   },
+   {
+    "text": "나 게임 못하는데",
+    "affection": 3,
+    "next": "game_night_noob"
+   }
+  ]
+ },
+ {
+  "id": "game_night_play",
+  "sei": [
+   [
+    "ㅇㅋ"
+   ],
+   [
+    "캐리해줌. 따라오기만 해",
+    "내 옆에만 있어. 알아서 함"
+   ]
+  ]
+ },
+ {
+  "id": "game_night_sleep",
+  "sei": [
+   [
+    "...한 판만"
+   ],
+   [
+    "알았어. 잘게"
+   ]
+  ]
+ },
+ {
+  "id": "game_night_noob",
+  "sei": [
+   [
+    "알려줌"
+   ],
+   [
+    {
+     "text": "귀찮지만",
+     "if": {
+      "affection_max": 29
+     }
+    },
+    {
+     "text": "귀찮은데 너니까",
+     "if": {
+      "affection_min": 30
+     }
+    }
+   ]
+  ]
+ },
+ {
+  "id": "rain_talk",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 48,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "affection_min": 10,
+   "not_slot": [
+    "sleep"
+   ]
+  },
+  "user": [
+   "내일 비 온대",
+   "날씨 봤어?"
+  ],
+  "sei": [
+   [
+    "아 비"
+   ],
+   [
+    "훈련 실내로 바뀌면 좋겠다"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "실내 훈련이 좋아?",
+    "reply": [
+     [
+      "덜 뜀. 최고"
+     ]
+    ]
+   },
+   {
+    "text": "비 오는 날 축구 멋있잖아",
+    "affection": 3,
+    "reply": [
+     [
+      "젖으면 귀찮음"
+     ],
+     [
+      "...근데 골은 잘 들어감"
+     ]
+    ]
+   },
+   {
+    "text": "우산 꼭 챙겨",
+    "affection": 2,
+    "reply": [
+     [
+      "너가 챙겨줘"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day_off",
+  "opener": true,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "affection_min": 10,
+   "not_slot": [
+    "sleep",
+    "training"
+   ]
+  },
+  "user": [
+   "쉬는 날엔 뭐 해?",
+   "주말에 뭐 할 거야?"
+  ],
+  "sei": [
+   [
+    "잠"
+   ],
+   [
+    "그리고 게임"
+   ],
+   [
+    "너는?"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "나도 집에서 뒹굴어",
+    "affection": 4,
+    "reply": [
+     [
+      "오. 같은 편"
+     ]
+    ],
+    "remember": {
+     "key": "user_dayoff",
+     "value": "집콕",
+     "memo": "쉬는 날엔 집에서 뒹굴뒹굴 (나랑 같음)"
+    }
+   },
+   {
+    "text": "친구 만나러 나가",
+    "affection": 1,
+    "reply": [
+     [
+      "...체력 좋네"
+     ]
+    ],
+    "remember": {
+     "key": "user_dayoff",
+     "value": "친구 만나기",
+     "memo": "쉬는 날엔 친구 만나러 나감"
+    }
+   },
+   {
+    "text": "카페 투어 해",
+    "affection": 3,
+    "reply": [
+     [
+      "카페. 괜찮은 데 있으면 알려줘"
+     ]
+    ],
+    "remember": {
+     "key": "user_dayoff",
+     "value": "카페 투어",
+     "memo": "쉬는 날엔 카페 투어"
+    }
+   }
+  ]
+ },
+ {
+  "id": "why_soccer",
+  "opener": true,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "affection_min": 30,
+   "not_slot": [
+    "sleep"
+   ]
+  },
+  "user": [
+   "넌 축구 왜 시작했어?"
+  ],
+  "sei": [
+   [
+    "..."
+   ],
+   [
+    "처음엔 그냥 하라길래"
+   ],
+   [
+    "근데 골 넣는 순간은 안 귀찮음"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "그 순간 직접 보고 싶다",
+    "affection": 8,
+    "reply": [
+     [
+      "...그럼 보러 오던가"
+     ]
+    ],
+    "flag": "want_watch"
+   },
+   {
+    "text": "역시 천재네",
+    "affection": 3,
+    "reply": [
+     [
+      "알고 있음"
+     ]
+    ]
+   },
+   {
+    "text": "귀찮아도 계속하는 거 대단해",
+    "affection": 6,
+    "reply": [
+     [
+      "...그런 말 처음 들음"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "morning_greet",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 20,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "slot": [
+    "morning"
+   ]
+  },
+  "user": [
+   "일어났어?",
+   "좋은 아침"
+  ],
+  "sei": [
+   [
+    "...방금"
+   ],
+   [
+    "알람 3개 끔",
+    "5분만 더 자고 싶음"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "훈련 늦겠다 얼른 일어나",
+    "affection": 3,
+    "reply": [
+     [
+      "...일어남. 진짜로"
+     ]
+    ]
+   },
+   {
+    "text": "5분만 더 자. 내가 깨워줄게",
+    "affection": 2,
+    "mood": 1,
+    "reply": [
+     [
+      {
+       "text": "ㅇㅋ",
+       "if": {
+        "affection_max": 39
+       }
+      },
+      {
+       "text": "너 좀 괜찮은 매니저인 듯",
+       "if": {
+        "affection_min": 40
+       }
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "idle",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 2,
+  "weight": 1,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "not_slot": [
+    "sleep"
+   ]
+  },
+  "user": [
+   "뭐해?",
+   "세이야",
+   "바빠?"
+  ],
+  "sei": [
+   [
+    {
+     "text": "게임 중",
+     "if": {
+      "slot": [
+       "free",
+       "night"
+      ]
+     }
+    },
+    {
+     "text": "방금 씻음",
+     "if": {
+      "slot": [
+       "free",
+       "night"
+      ]
+     }
+    },
+    {
+     "text": "훈련 중. 쉬는 시간",
+     "if": {
+      "slot": [
+       "training"
+      ]
+     }
+    },
+    {
+     "text": "밥 먹는 중",
+     "if": {
+      "slot": [
+       "lunch"
+      ]
+     }
+    },
+    {
+     "text": "아직 졸림",
+     "if": {
+      "slot": [
+       "morning"
+      ]
+     }
+    },
+    "누워있음"
+   ],
+   [
+    {
+     "text": "왜",
+     "if": {
+      "affection_max": 29
+     }
+    },
+    {
+     "text": "왜. 심심했음?",
+     "if": {
+      "affection_min": 30
+     }
+    },
+    {
+     "text": "안 그래도 연락하려 했음",
+     "if": {
+      "affection_min": 60
+     }
+    }
+   ]
+  ],
+  "choices": [
+   {
+    "text": "그냥 생각나서",
+    "affection": 2,
+    "reply": [
+     [
+      {
+       "text": "...그래",
+       "if": {
+        "affection_max": 49
+       }
+      },
+      {
+       "text": "음. 나도 방금 너 생각함",
+       "if": {
+        "affection_min": 50
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "text": "심심해서",
+    "affection": 1,
+    "reply": [
+     [
+      "나도"
+     ],
+     [
+      {
+       "text": "근데 할 말은 없음",
+       "if": {
+        "affection_max": 39
+       }
+      },
+      {
+       "text": "좀 있다 통화 가능",
+       "if": {
+        "affection_min": 40
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "text": "아니야 쉬어",
+    "reply": [
+     [
+      "ㅇㅋ"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "night_ask",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 20,
+  "when": {
+   "slot": [
+    "sleep"
+   ]
+  },
+  "user": [
+   "자?"
+  ],
+  "sei": [
+   [
+    "..."
+   ],
+   [
+    "자다 깸. 아침에 얘기해"
+   ]
+  ]
+ },
+ {
+  "id": "low_mood",
+  "opener": true,
+  "repeat": true,
+  "cooldown_h": 6,
+  "weight": 3,
+  "when": {
+   "flag": [
+    "met"
+   ],
+   "mood_max": -2,
+   "not_slot": [
+    "sleep"
+   ]
+  },
+  "user": [
+   "너 괜찮아?",
+   "기분 안 좋아 보여"
+  ],
+  "sei": [
+   [
+    "아 오늘 진짜 별로"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "무슨 일 있었어?",
+    "affection": 5,
+    "mood": 2,
+    "next": "low_mood_talk"
+   },
+   {
+    "text": "힘내!",
+    "affection": 1,
+    "reply": [
+     [
+      "...어"
+     ]
+    ]
+   },
+   {
+    "text": "나도 오늘 피곤해",
+    "affection": -2,
+    "reply": [
+     [
+      "그래. 둘 다 쉬어"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "low_mood_talk",
+  "sei": [
+   [
+    "코치가 오늘 뛰래. 많이"
+   ],
+   [
+    "...근데 말하니까 좀 나음"
+   ]
+  ]
+ },
+ {
+  "id": "morning_hi",
+  "sei": [
+   [
+    "일어남"
+   ],
+   [
+    "...졸림",
+    "아침 귀찮다"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "좋은 아침!",
+    "affection": 3,
+    "reply": [
+     [
+      "...아침부터 텐션 뭐임"
+     ]
+    ]
+   },
+   {
+    "text": "오늘 훈련 화이팅",
+    "affection": 4,
+    "reply": [
+     [
+      "음. 화이팅"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "memory_callback",
+  "sei": [
+   [
+    "아 맞다"
+   ],
+   [
+    "너 {fav_drink} 좋아한다며"
+   ],
+   [
+    "숙소 냉장고에 넣어둠"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "헐 그걸 기억했어?",
+    "affection": 10,
+    "next": "callback_remember"
+   },
+   {
+    "text": "왜 사놨어?",
+    "affection": 5,
+    "next": "callback_why"
+   },
+   {
+    "text": "고마워! 잘 마실게",
+    "affection": 6,
+    "reply": [
+     [
+      "...어. 그냥 산 거임"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "callback_remember",
+  "sei": [
+   [
+    "기억력 좋음"
+   ],
+   [
+    "축구 말고 이런 것도"
+   ]
+  ]
+ },
+ {
+  "id": "callback_why",
+  "sei": [
+   [
+    "...그냥"
+   ],
+   [
+    "귀찮게 묻지 마"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "ㅋㅋ 알았어 고마워",
+    "affection": 5,
+    "reply": [
+     [
+      "음."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "night_talk",
+  "sei": [
+   [
+    "자?"
+   ],
+   [
+    "...아니 그냥"
+   ],
+   [
+    "잠이 안 옴"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "나도 안 자. 무슨 일 있어?",
+    "affection": 6,
+    "next": "night_talk2"
+   },
+   {
+    "text": "얼른 자. 내일 훈련이잖아",
+    "affection": 3,
+    "reply": [
+     [
+      "...ㅇㅋ"
+     ],
+     [
+      "너도 자"
+     ]
+    ]
+   },
+   {
+    "text": "나 졸려..",
+    "reply": [
+     [
+      "ㅇㅋ 자"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "night_talk2",
+  "sei": [
+   [
+    "그냥 생각 많음"
+   ],
+   {
+    "if": {
+     "memory": [
+      "match_promise"
+     ]
+    },
+    "lines": [
+     "너 온다니까 이상하게 신경 쓰임"
+    ]
+   },
+   [
+    "...아무튼"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "넌 잘할 거야",
+    "affection": 6,
+    "mood": 1,
+    "reply": [
+     [
+      "...알아"
+     ],
+     [
+      "고마움"
+     ]
+    ]
+   },
+   {
+    "text": "긴장한 거야?",
+    "affection": 3,
+    "reply": [
+     [
+      "아님. 절대 아님"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "match_invite",
+  "milestone": "invite",
+  "sei": [
+   [
+    "내일 연습경기 나감"
+   ],
+   [
+    "보러 올래"
+   ],
+   [
+    "자리 맡아둠"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "갈게! 무조건",
+    "affection": 10,
+    "next": "invite_yes",
+    "flag": "invited",
+    "remember": {
+     "key": "match_promise",
+     "value": "경기 관람",
+     "memo": "내일 경기 보러 가기로 함. 관중석 왼쪽"
+    }
+   },
+   {
+    "text": "생각해볼게",
+    "next": "invite_maybe",
+    "flag": "invite_maybe"
+   },
+   {
+    "text": "나 내일 일이 있어서..",
+    "affection": -2,
+    "reply": [
+     [
+      "...그래"
+     ],
+     [
+      "ㅇㅋ"
+     ]
+    ],
+    "flag": "invite_maybe"
+   }
+  ]
+ },
+ {
+  "id": "invite_yes",
+  "milestone": "invite_yes",
+  "sei": [
+   [
+    "ㅇㅋ"
+   ],
+   [
+    "관중석 왼쪽"
+   ],
+   [
+    "골 넣으면 봐"
+   ]
+  ]
+ },
+ {
+  "id": "invite_maybe",
+  "sei": [
+   [
+    "...그래"
+   ],
+   [
+    "와도 되고. 안 와도 되고"
+   ]
+  ]
+ },
+ {
+  "id": "match_result",
+  "sei": [
+   [
+    "봤음?"
+   ],
+   [
+    "골 넣음"
+   ]
+  ],
+  "choices": [
+   {
+    "text": "봤지! 진짜 멋있었어",
+    "affection": 10,
+    "mood": 2,
+    "next": "match_result_good",
+    "flag": "watched"
+   },
+   {
+    "text": "미안.. 늦어서 못 봤어",
+    "affection": -6,
+    "mood": -2,
+    "reply": [
+     [
+      "...ㅇㅋ"
+     ],
+     [
+      "다음엔 보던가"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "match_result_good",
+  "milestone": "ending",
+  "sei": [
+   [
+    "음"
+   ],
+   [
+    "너 보라고 넣은 건 아님"
+   ],
+   {
+    "if": {
+     "affection_min": 70
+    },
+    "lines": [
+     "...아마도"
+    ]
+   }
+  ]
+ }
+]

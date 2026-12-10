@@ -1,0 +1,13 @@
+# Render 블루프린트: 깃허브 레포 연결 → New + → Blueprint 로 이 파일을 읽어 자동 배포
+services:
+  - type: web
+    name: sei-phone
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SEI_DELAY_SCALE   # 시연용으로 답장 지연을 30%로 줄임 (실서비스는 1)
+        value: "0.3"

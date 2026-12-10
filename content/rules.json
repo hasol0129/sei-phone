@@ -1,0 +1,15 @@
+[
+  {"id": "drink_post", "when": {"memory": ["fav_drink"], "affection_min": 20}, "actions": [{"type": "feed", "image": "milk.jpg", "text": "{fav_drink}. 누가 좋아한다길래. 나쁘지 않음"}, {"type": "tweet", "author": "fan", "text": "세이 방금 피드에 {fav_drink} 올림. 누가 사줬냐고"}]},
+  {"id": "praised_tweet", "when": {"flag": ["praised"]}, "actions": [{"type": "tweet", "author": "sei", "text": "칭찬 받음. 나쁘지 않음"}, {"type": "tweet", "author": "teammate", "text": "@sei_07 너 칭찬 받으려고 연습함?"}]},
+  {"id": "game_tweet", "when": {"memory": ["fav_game"], "affection_min": 15}, "actions": [{"type": "tweet", "author": "sei", "text": "랭겜 이김. 매니저 덕은 아님"}]},
+  {"id": "low_mood_tweet", "once": false, "cooldown_h": 6, "when": {"mood_max": -3}, "actions": [{"type": "tweet", "author": "sei", "text": "귀찮다"}]},
+  {"id": "match_eve", "when": {"affection_min": 40, "no_flag": ["invited", "invite_maybe"], "slot": ["free", "night"]}, "actions": [{"type": "tweet", "author": "club", "text": "내일 연습경기 선발 명단 공개. 7번 세이 선발 출전", "image": "night.jpg"}, {"type": "start_scene", "scene": "match_invite"}]},
+  {"id": "invited_post", "when": {"flag": ["invited"]}, "actions": [{"type": "feed", "image": "night.jpg", "text": "내일. 와서 보던가"}, {"type": "note", "text": "내일 관중석 왼쪽 자리 맡아두기"}]},
+  {"id": "morning_dm", "once": false, "cooldown_h": 20, "when": {"flag": ["met"], "affection_min": 25, "slot": ["morning"]}, "actions": [{"type": "start_scene", "scene": "morning_hi"}]},
+  {"id": "promise_note", "when": {"memory": ["promise_errands"]}, "actions": [{"type": "note", "text": "귀찮은 거 안 시킴. 좀 괜찮은 듯"}]},
+  {"id": "memory_callback", "when": {"flag": ["met"], "affection_min": 25, "memory_older_h": {"fav_drink": 6}, "not_slot": ["sleep", "training"]}, "actions": [{"type": "start_scene", "scene": "memory_callback"}]},
+  {"id": "night_dm", "once": false, "cooldown_h": 24, "when": {"flag": ["met"], "affection_min": 35, "slot": ["night"]}, "actions": [{"type": "start_scene", "scene": "night_talk"}]},
+  {"id": "match_after", "when": {"memory_older_h": {"match_promise": 10}, "no_flag": ["watched"], "not_slot": ["sleep", "training"]}, "actions": [{"type": "tweet", "author": "club", "text": "연습경기 종료. 7번 세이 결승골", "image": "hero.jpg"}, {"type": "start_scene", "scene": "match_result"}]},
+  {"id": "watched_post", "when": {"flag": ["watched"]}, "actions": [{"type": "feed", "image": "hero.jpg", "text": "골. 왼쪽 관중석 시끄러웠음"}, {"type": "tweet", "author": "teammate", "text": "@sei_07 골 넣고 관중석 왼쪽 본 거 다 봤다"}, {"type": "note", "text": "경기 보러 와줌. 왼쪽 관중석"}]},
+  {"id": "snack_note", "when": {"memory": ["promise_snack"]}, "actions": [{"type": "note", "text": "매니저가 간식 준다 함. 까먹으면 말하기"}]}
+]
