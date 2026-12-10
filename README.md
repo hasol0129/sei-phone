@@ -93,33 +93,6 @@ SEI_DELAY_SCALE=0.1 uvicorn app.main:app --reload
 
 `http://localhost:8000/?debug=1` 로 열면 오른쪽 디버그 패널의 `+1시간 / +3시간 / +12시간`으로 가상 시계를 돌리면 밤 선톡, 아침 인사, 기분 회복을 바로 볼 수 있다.
 
-## 배포 (내 PC 안 켜도 되는 웹사이트)
-
-Render 무료 웹 서비스로 올린다. `render.yaml` 이 들어 있어서 설정을 손으로 칠 필요가 없다.
-
-1. 이 폴더를 GitHub 레포로 올린다
-2. render.com 가입 → **New + → Blueprint** → 레포 선택 → Apply
-3. 몇 분 뒤 `https://sei-phone-xxxx.onrender.com` 주소가 생긴다
-
-무료 플랜이라 알아둘 점 ([Render 문서](https://render.com/docs/free))
-- 15분 동안 접속이 없으면 잠들고, 다음 접속 때 깨어나는 데 1분 정도 걸린다
-- 디스크가 유지되지 않아서 재시작/재배포하면 SQLite(대화 진행)와 로그가 초기화된다
-  → 포트폴리오 시연용으로는 충분. 오래 보관하려면 유료 디스크나 외부 DB(Postgres)로 바꾸면 된다
-
-다른 곳(Fly.io, Railway, 내 서버)은 `Dockerfile` 로 올리면 된다.
-
-## 이미지 바꾸기 (고화질)
-
-`static/img/` 의 `avatar.jpg`, `hero.jpg`, `milk.jpg`, `night.jpg` 를 **같은 이름으로 덮어쓰면** 끝. 코드 수정 필요 없음.
-avatar·hero·night는 고화질로 교체했고, milk는 아직 256px 미리보기다. 권장 크기: avatar 512×512, 나머지 1080×1350(세로 4:5).
-PNG를 받았으면 파일 이름만 `.jpg` 로 바꿔도 브라우저가 알아서 읽는다.
-
-AI 이미지 생성용 프롬프트 (Gemini 등):
-- avatar: `anime style portrait of a sleepy teenage boy soccer player, messy silver-white hair, half-closed lavender eyes, navy training jacket, soft pastel background, clean line art, high detail, square`
-- hero: `anime style, the same silver-haired boy lying on grass at a soccer field at sunset, holding a handheld game console above his face, jersey number 7, pastel pink and lavender sky, vertical 4:5, high detail`
-- milk: `aesthetic photo of a strawberry milk carton on a locker room bench, soft pastel pink light, shallow depth of field, vertical 4:5`
-- night: `empty soccer stadium at night under floodlights, soccer ball on the grass, cinematic, blue and purple tones, vertical 4:5`
-
 ## 테스트
 
 ```bash
