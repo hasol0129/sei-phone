@@ -51,7 +51,7 @@ AI 캐릭터 서비스에서 모델이 하는 일은 '무슨 말을 할지'다. 
 
 ## 3. 시스템 아키텍처
 
-![아키텍처](sei-architecture.png)
+![아키텍처](system-architecture.png)
 
 ```
 브라우저(폰 화면)  ──2초마다 GET /api/view──▶  FastAPI
