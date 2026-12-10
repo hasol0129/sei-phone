@@ -36,7 +36,7 @@ AI 캐릭터 채팅 서비스는 보통 LLM이 실시간으로 대답한다. 그
 
 ## 아키텍처
 
-![아키텍처](docs/architecture.png)
+![아키텍처](docs/sei-architecture.png)
 
 세 곳이 나뉘어 일한다.
 - **CLIENT (static/)** — 바닐라 JS. 서버가 주는 `view` 데이터를 그리기만 한다. 2초 폴링.
@@ -47,7 +47,7 @@ AI 캐릭터 채팅 서비스는 보통 LLM이 실시간으로 대답한다. 그
 
 ## 파이프라인
 
-![파이프라인](docs/pipeline.png)
+![파이프라인](docs/sei-pipeline.png)
 
 | 단계 | API · 함수 | 누가 |
 |---|---|---|
