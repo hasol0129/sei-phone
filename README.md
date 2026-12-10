@@ -51,13 +51,12 @@ AI 캐릭터 채팅 서비스는 보통 LLM이 실시간으로 대답한다. 그
 
 | 단계 | API · 함수 | 누가 |
 |---|---|---|
-| 시간 흐름 | `GET /api/view` → `tick` | 서버 |
-| 화제 고르기 | `pick_openers` (3개) | 유저 |
-| 말 걸기 | `POST /api/talk/start` | 서버 |
-| 답장 고르기 | `POST /api/talk/choose` → 효과 적용 | 유저 |
-| 대사 고르기 | `pick_line` | 서버 |
-| 도착 시간 | `reply_delay` | 서버 |
-| 기록 | `logger.write` → `turn_logs.jsonl` | 서버 |
+| 1. 밀린 시간 계산 | `GET /api/view` → `tick` | 서버 |
+| 2. 화제 고르기 | `POST /api/talk/start` | 유저 |
+| 3. 답장 고르기 | `POST /api/talk/choose` | 유저 |
+| 4. 세이 대사 고르기 | `pick_line` | 서버 |
+| 5. 답장 도착 시간 계산 | `reply_delay` | 서버 |
+| 6. 학습 로그 기록 | `logger.write` → `turn_logs.jsonl` | 서버 |
 
 자세히:
 
